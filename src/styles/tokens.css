@@ -1,0 +1,21 @@
+/* src/styles/tokens.css */
+:root {
+  --color-bg:        #FAF7F2;
+  --color-surface:   #F0EBE0;
+  --color-border:    #D4C9B0;
+  --color-dark:      #2C2418;
+  --color-mid:       #6B5C44;
+  --color-muted:     #8A7A60;
+  --color-gold:      #B48C50;
+  --color-gold-light:#EDE5D5;
+  --color-danger:    #993C1D;
+
+  --font-serif:      'Playfair Display', Georgia, serif;
+  --font-body:       'Crimson Pro', Georgia, serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --sidebar-w: 240px;
+}
