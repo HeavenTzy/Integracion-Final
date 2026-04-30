@@ -1,0 +1,270 @@
+openapi: 3.0.3
+info:
+  title: BookFlow Inventory API
+  version: 1.0.0
+  description: API REST del microservicio de inventario de BookFlow.
+servers:
+  - url: http://localhost:4001
+paths:
+  /health:
+    get:
+      summary: Health check del microservicio
+      responses:
+        "200":
+          description: Servicio disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  service:
+                    type: string
+                    example: inventory
+                  status:
+                    type: string
+                    example: ok
+  /api/inventory:
+    get:
+      summary: Lista items de inventario
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Busca por titulo, autor, SKU o ubicacion.
+      responses:
+        "200":
+          description: Lista de inventario
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryListResponse"
+    post:
+      summary: Crea un item de inventario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryInput"
+      responses:
+        "201":
+          description: Item creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/InventoryItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/inventory/import-csv:
+    post:
+      summary: Importa items de inventario desde CSV
+      requestBody:
+        required: true
+        content:
+          text/csv:
+            schema:
+              type: string
+              example: |
+                titulo,autor,sku,disponible,minimo,ubicacion
+                1984,George Orwell,BOOK-1984-010,6,2,Estante D-04
+      responses:
+        "201":
+          description: CSV importado correctamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/InventoryItem"
+                  meta:
+                    allOf:
+                      - $ref: "#/components/schemas/InventoryMeta"
+                      - type: object
+                        properties:
+                          inserted:
+                            type: integer
+                            example: 3
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/inventory/{id}:
+    put:
+      summary: Actualiza un item de inventario
+      parameters:
+        - $ref: "#/components/parameters/InventoryId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryInput"
+      responses:
+        "200":
+          description: Item actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/InventoryItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    patch:
+      summary: Actualiza un item de inventario
+      parameters:
+        - $ref: "#/components/parameters/InventoryId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryInput"
+      responses:
+        "200":
+          description: Item actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/InventoryItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      summary: Elimina un item de inventario
+      parameters:
+        - $ref: "#/components/parameters/InventoryId"
+      responses:
+        "200":
+          description: Item eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        example: inv-001
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    InventoryId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      example: inv-001
+  schemas:
+    InventoryInput:
+      type: object
+      required:
+        - titulo
+        - autor
+        - sku
+        - disponible
+        - minimo
+        - ubicacion
+      properties:
+        titulo:
+          type: string
+          example: 1984
+        autor:
+          type: string
+          example: George Orwell
+        sku:
+          type: string
+          example: BOOK-1984-010
+        disponible:
+          type: integer
+          minimum: 0
+          example: 6
+        minimo:
+          type: integer
+          minimum: 0
+          example: 2
+        ubicacion:
+          type: string
+          example: Estante D-04
+    InventoryItem:
+      allOf:
+        - type: object
+          properties:
+            id:
+              type: string
+              example: inv-001
+        - $ref: "#/components/schemas/InventoryInput"
+    InventoryMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 4
+        stockTotal:
+          type: integer
+          example: 10
+        bajoStock:
+          type: integer
+          example: 2
+        sinStock:
+          type: integer
+          example: 1
+    InventoryListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/InventoryItem"
+        meta:
+          $ref: "#/components/schemas/InventoryMeta"
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Ruta no encontrada.
+  responses:
+    BadRequest:
+      description: Solicitud invalida
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: Conflicto por SKU duplicado
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"

@@ -1,0 +1,752 @@
+[
+  {
+    "id": "enr-moksd51d-yelai",
+    "query": {
+      "title": "harry potter",
+      "author": "no se",
+      "isbn": "9781315269337"
+    },
+    "createdAt": "2026-04-30T01:09:12.001Z",
+    "sources": [
+      {
+        "source": "Google Books",
+        "status": "error",
+        "error": "La fuente externa respondio 429.",
+        "items": []
+      },
+      {
+        "source": "OpenLibrary",
+        "status": "ok",
+        "items": [
+          {
+            "source": "OpenLibrary",
+            "titulo": "Literary Allusion in Harry Potter",
+            "autor": "Beatrice Groves",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017",
+            "categorias": [
+              "Rowling, j. k., 1965-",
+              "Potter, harry (fictitious character)",
+              "Children, books and reading",
+              "Children's stories",
+              "Fantasy fiction, history and criticism",
+              "Criticism and interpretation"
+            ],
+            "paginas": 174,
+            "idioma": "eng",
+            "isbn": "9781351978729",
+            "portadaUrl": "https://covers.openlibrary.org/b/id/13483854-M.jpg",
+            "externalUrl": "https://openlibrary.org/works/OL21150806W"
+          }
+        ]
+      },
+      {
+        "source": "Crossref",
+        "status": "ok",
+        "items": [
+          {
+            "source": "Crossref",
+            "titulo": "Naming in Harry Potter",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017-6-14",
+            "isbn": "9781315269337",
+            "doi": "10.4324/9781315269337-2",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.4324/9781315269337-2"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Harry Potter , Greek myth and epic storytelling",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017-6-14",
+            "isbn": "9781315269337",
+            "doi": "10.4324/9781315269337-1",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.4324/9781315269337-1"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Comedy, tragicomedy and Shakespearean influence in Harry Potter",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017-6-14",
+            "isbn": "9781315269337",
+            "doi": "10.4324/9781315269337-5",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.4324/9781315269337-5"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Harry Potter’s Medieval Hallows",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017-6-14",
+            "isbn": "9781315269337",
+            "doi": "10.4324/9781315269337-3",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.4324/9781315269337-3"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Literary Allusion in Harry Potter",
+            "autor": "Beatrice Groves",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017-6-14",
+            "isbn": "9781315269337",
+            "doi": "10.4324/9781315269337",
+            "tipo": "book",
+            "externalUrl": "https://doi.org/10.4324/9781315269337"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      {
+        "source": "OpenLibrary",
+        "titulo": "Literary Allusion in Harry Potter",
+        "autor": "Beatrice Groves",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017",
+        "categorias": [
+          "Rowling, j. k., 1965-",
+          "Potter, harry (fictitious character)",
+          "Children, books and reading",
+          "Children's stories",
+          "Fantasy fiction, history and criticism",
+          "Criticism and interpretation"
+        ],
+        "paginas": 174,
+        "idioma": "eng",
+        "isbn": "9781351978729",
+        "portadaUrl": "https://covers.openlibrary.org/b/id/13483854-M.jpg",
+        "externalUrl": "https://openlibrary.org/works/OL21150806W"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Naming in Harry Potter",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017-6-14",
+        "isbn": "9781315269337",
+        "doi": "10.4324/9781315269337-2",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.4324/9781315269337-2"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Harry Potter , Greek myth and epic storytelling",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017-6-14",
+        "isbn": "9781315269337",
+        "doi": "10.4324/9781315269337-1",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.4324/9781315269337-1"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Comedy, tragicomedy and Shakespearean influence in Harry Potter",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017-6-14",
+        "isbn": "9781315269337",
+        "doi": "10.4324/9781315269337-5",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.4324/9781315269337-5"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Harry Potter’s Medieval Hallows",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017-6-14",
+        "isbn": "9781315269337",
+        "doi": "10.4324/9781315269337-3",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.4324/9781315269337-3"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Literary Allusion in Harry Potter",
+        "autor": "Beatrice Groves",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017-6-14",
+        "isbn": "9781315269337",
+        "doi": "10.4324/9781315269337",
+        "tipo": "book",
+        "externalUrl": "https://doi.org/10.4324/9781315269337"
+      }
+    ]
+  },
+  {
+    "id": "enr-moksct0o-vh452",
+    "query": {
+      "title": "harry potter",
+      "author": "no se",
+      "isbn": ""
+    },
+    "createdAt": "2026-04-30T01:08:56.424Z",
+    "sources": [
+      {
+        "source": "Google Books",
+        "status": "error",
+        "error": "La fuente externa respondio 429.",
+        "items": []
+      },
+      {
+        "source": "OpenLibrary",
+        "status": "ok",
+        "items": []
+      },
+      {
+        "source": "Crossref",
+        "status": "ok",
+        "items": [
+          {
+            "source": "Crossref",
+            "titulo": "Naming in Harry Potter",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017-6-14",
+            "isbn": "9781315269337",
+            "doi": "10.4324/9781315269337-2",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.4324/9781315269337-2"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Harry Potter and the Management of Trauma",
+            "autor": "Tolonda Henderson",
+            "editorial": "University Press of Mississippi",
+            "fechaPublicacion": "2022-5-23",
+            "isbn": "9781496839312",
+            "doi": "10.14325/mississippi/9781496839312.003.0015",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.14325/mississippi/9781496839312.003.0015"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Potter, Harry Spafford",
+            "editorial": "Oxford University Press",
+            "fechaPublicacion": "2011-10-31",
+            "doi": "10.1093/benz/9780199773787.article.b00145099",
+            "tipo": "reference-entry",
+            "externalUrl": "https://doi.org/10.1093/benz/9780199773787.article.b00145099"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Bros before Chos",
+            "autor": "Keridiana Chez",
+            "editorial": "University Press of Mississippi",
+            "fechaPublicacion": "2025-5-19",
+            "isbn": "9781496857316",
+            "doi": "10.14325/mississippi/9781496857316.003.0003",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.14325/mississippi/9781496857316.003.0003"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "\"Harry Potter\" w Polsce – poszukiwanie podstawy przekładu i przegląd dostępnych wydań",
+            "autor": "Anna Raczyńska",
+            "editorial": "Uniwersytet Mikolaja Kopernika/Nicolaus Copernicus University",
+            "fechaPublicacion": "2021-1-20",
+            "doi": "10.12775/se.2020.00033",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.12775/se.2020.00033"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      {
+        "source": "Crossref",
+        "titulo": "Naming in Harry Potter",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017-6-14",
+        "isbn": "9781315269337",
+        "doi": "10.4324/9781315269337-2",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.4324/9781315269337-2"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Harry Potter and the Management of Trauma",
+        "autor": "Tolonda Henderson",
+        "editorial": "University Press of Mississippi",
+        "fechaPublicacion": "2022-5-23",
+        "isbn": "9781496839312",
+        "doi": "10.14325/mississippi/9781496839312.003.0015",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.14325/mississippi/9781496839312.003.0015"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Potter, Harry Spafford",
+        "editorial": "Oxford University Press",
+        "fechaPublicacion": "2011-10-31",
+        "doi": "10.1093/benz/9780199773787.article.b00145099",
+        "tipo": "reference-entry",
+        "externalUrl": "https://doi.org/10.1093/benz/9780199773787.article.b00145099"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Bros before Chos",
+        "autor": "Keridiana Chez",
+        "editorial": "University Press of Mississippi",
+        "fechaPublicacion": "2025-5-19",
+        "isbn": "9781496857316",
+        "doi": "10.14325/mississippi/9781496857316.003.0003",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.14325/mississippi/9781496857316.003.0003"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "\"Harry Potter\" w Polsce – poszukiwanie podstawy przekładu i przegląd dostępnych wydań",
+        "autor": "Anna Raczyńska",
+        "editorial": "Uniwersytet Mikolaja Kopernika/Nicolaus Copernicus University",
+        "fechaPublicacion": "2021-1-20",
+        "doi": "10.12775/se.2020.00033",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.12775/se.2020.00033"
+      }
+    ]
+  },
+  {
+    "id": "enr-mokscf3v-47nio",
+    "query": {
+      "title": "el principito",
+      "author": "no se",
+      "isbn": ""
+    },
+    "createdAt": "2026-04-30T01:08:38.395Z",
+    "sources": [
+      {
+        "source": "Google Books",
+        "status": "error",
+        "error": "La fuente externa respondio 429.",
+        "items": []
+      },
+      {
+        "source": "OpenLibrary",
+        "status": "ok",
+        "items": []
+      },
+      {
+        "source": "Crossref",
+        "status": "ok",
+        "items": [
+          {
+            "source": "Crossref",
+            "titulo": "Explorando ‘El Principito’: posibilidades en el aula de Educación Primaria",
+            "autor": "Adrián López",
+            "editorial": "The Conversation",
+            "doi": "10.64628/aao.6qf3ywcxx",
+            "tipo": "posted-content",
+            "externalUrl": "https://doi.org/10.64628/aao.6qf3ywcxx"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "El principito en mi vida",
+            "autor": "Mónica Gómez Muñoz",
+            "editorial": "Universidad del Tolima",
+            "fechaPublicacion": "2026-1-15",
+            "doi": "10.59514/2322-9977.4157",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.59514/2322-9977.4157"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "El Principito",
+            "autor": "Álvaro ABELLÁN-GARCÍA BARRIO",
+            "editorial": "Editorial UFV",
+            "fechaPublicacion": "2017-11-15",
+            "doi": "10.32466/eufv-rel.2017.4.337.187-190",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.32466/eufv-rel.2017.4.337.187-190"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "El Principito en el cine: la versión de Mark Osborne",
+            "autor": "María del Carmen Navarro",
+            "editorial": "Servicio de Publicaciones de la Universidad de Cadiz",
+            "fechaPublicacion": "2024",
+            "doi": "10.25267/chamariz.2024.i2.1105",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.25267/chamariz.2024.i2.1105"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Análisis de la película El principito, a partir de premisas del análisis transaccional",
+            "autor": "Kimberly Mora-Castro",
+            "editorial": "Colegio de Profesionales en Orientacion",
+            "fechaPublicacion": "2024-1-26",
+            "doi": "10.54413/rco.v3i1.42",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.54413/rco.v3i1.42"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      {
+        "source": "Crossref",
+        "titulo": "Explorando ‘El Principito’: posibilidades en el aula de Educación Primaria",
+        "autor": "Adrián López",
+        "editorial": "The Conversation",
+        "doi": "10.64628/aao.6qf3ywcxx",
+        "tipo": "posted-content",
+        "externalUrl": "https://doi.org/10.64628/aao.6qf3ywcxx"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "El principito en mi vida",
+        "autor": "Mónica Gómez Muñoz",
+        "editorial": "Universidad del Tolima",
+        "fechaPublicacion": "2026-1-15",
+        "doi": "10.59514/2322-9977.4157",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.59514/2322-9977.4157"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "El Principito",
+        "autor": "Álvaro ABELLÁN-GARCÍA BARRIO",
+        "editorial": "Editorial UFV",
+        "fechaPublicacion": "2017-11-15",
+        "doi": "10.32466/eufv-rel.2017.4.337.187-190",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.32466/eufv-rel.2017.4.337.187-190"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "El Principito en el cine: la versión de Mark Osborne",
+        "autor": "María del Carmen Navarro",
+        "editorial": "Servicio de Publicaciones de la Universidad de Cadiz",
+        "fechaPublicacion": "2024",
+        "doi": "10.25267/chamariz.2024.i2.1105",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.25267/chamariz.2024.i2.1105"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Análisis de la película El principito, a partir de premisas del análisis transaccional",
+        "autor": "Kimberly Mora-Castro",
+        "editorial": "Colegio de Profesionales en Orientacion",
+        "fechaPublicacion": "2024-1-26",
+        "doi": "10.54413/rco.v3i1.42",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.54413/rco.v3i1.42"
+      }
+    ]
+  },
+  {
+    "id": "enr-moks79t0-2hqxx",
+    "query": {
+      "title": "50 sombras de grey",
+      "author": "no se",
+      "isbn": ""
+    },
+    "createdAt": "2026-04-30T01:04:38.244Z",
+    "sources": [
+      {
+        "source": "Google Books",
+        "status": "error",
+        "error": "La fuente externa respondio 429.",
+        "items": []
+      },
+      {
+        "source": "OpenLibrary",
+        "status": "ok",
+        "items": []
+      },
+      {
+        "source": "Crossref",
+        "status": "ok",
+        "items": [
+          {
+            "source": "Crossref",
+            "titulo": "𝚅𝙴𝚁»\"50 Sombras de grey\".P𝙴L𝙸CULA C𝙾MPLETA[HD.ESPAÑOl] Online Gratis",
+            "autor": "zax cas",
+            "editorial": "ResearchHub Technologies, Inc.",
+            "fechaPublicacion": "2026-3-29",
+            "doi": "10.55277/researchhub.mmgeybxk.1",
+            "tipo": "report",
+            "externalUrl": "https://doi.org/10.55277/researchhub.mmgeybxk.1"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Género, sexualidad y posfeminismo en 50 sombras de Grey",
+            "autor": "Begonya Enguix, Francesc Núñez",
+            "editorial": "AIBR - Asociacion de Antropologos Iberoamericanos en Red",
+            "fechaPublicacion": "2015-1-1",
+            "doi": "10.11156/aibr.100104",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.11156/aibr.100104"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Cincuenta sombras de una «mujer habitada» Estudio cualitativo de la trilogía «Cincuenta Sombras de Grey»",
+            "autor": "Estibaliz Linares Bahillo",
+            "editorial": "Universitat Autonoma de Barcelona",
+            "fechaPublicacion": "2016-7-6",
+            "doi": "10.5565/rev/papers.2185",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.5565/rev/papers.2185"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Indarkeria matxista eta maitasun erromantikoa Cincuenta Sombras de Grey eleberrian",
+            "autor": "Maialen Suarez Errekalde",
+            "editorial": "Udako Euskal Unibertsitatea",
+            "fechaPublicacion": "2016-8-1",
+            "doi": "10.26876/uztaro.98.2016.5",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.26876/uztaro.98.2016.5"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "À SOMBRA DE ÍRIS, AS SOMBRAS DE EROS: O ESPANTAR-SE HARPÍACO NA ORIGEM DO OLHAR FILOSÓFICO EM PLATÃO",
+            "autor": "IRLIM CORRÊA LIMA JÚNIOR",
+            "editorial": "Faculdades Catolicas",
+            "fechaPublicacion": "2019-5-31",
+            "doi": "10.17771/pucrio.ana.38056",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.17771/pucrio.ana.38056"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      {
+        "source": "Crossref",
+        "titulo": "𝚅𝙴𝚁»\"50 Sombras de grey\".P𝙴L𝙸CULA C𝙾MPLETA[HD.ESPAÑOl] Online Gratis",
+        "autor": "zax cas",
+        "editorial": "ResearchHub Technologies, Inc.",
+        "fechaPublicacion": "2026-3-29",
+        "doi": "10.55277/researchhub.mmgeybxk.1",
+        "tipo": "report",
+        "externalUrl": "https://doi.org/10.55277/researchhub.mmgeybxk.1"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Género, sexualidad y posfeminismo en 50 sombras de Grey",
+        "autor": "Begonya Enguix, Francesc Núñez",
+        "editorial": "AIBR - Asociacion de Antropologos Iberoamericanos en Red",
+        "fechaPublicacion": "2015-1-1",
+        "doi": "10.11156/aibr.100104",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.11156/aibr.100104"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Cincuenta sombras de una «mujer habitada» Estudio cualitativo de la trilogía «Cincuenta Sombras de Grey»",
+        "autor": "Estibaliz Linares Bahillo",
+        "editorial": "Universitat Autonoma de Barcelona",
+        "fechaPublicacion": "2016-7-6",
+        "doi": "10.5565/rev/papers.2185",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.5565/rev/papers.2185"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Indarkeria matxista eta maitasun erromantikoa Cincuenta Sombras de Grey eleberrian",
+        "autor": "Maialen Suarez Errekalde",
+        "editorial": "Udako Euskal Unibertsitatea",
+        "fechaPublicacion": "2016-8-1",
+        "doi": "10.26876/uztaro.98.2016.5",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.26876/uztaro.98.2016.5"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "À SOMBRA DE ÍRIS, AS SOMBRAS DE EROS: O ESPANTAR-SE HARPÍACO NA ORIGEM DO OLHAR FILOSÓFICO EM PLATÃO",
+        "autor": "IRLIM CORRÊA LIMA JÚNIOR",
+        "editorial": "Faculdades Catolicas",
+        "fechaPublicacion": "2019-5-31",
+        "doi": "10.17771/pucrio.ana.38056",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.17771/pucrio.ana.38056"
+      }
+    ]
+  },
+  {
+    "id": "enr-moks6p2o-yrcl2",
+    "query": {
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "isbn": ""
+    },
+    "createdAt": "2026-04-30T01:04:11.377Z",
+    "sources": [
+      {
+        "source": "Google Books",
+        "status": "error",
+        "error": "La fuente externa respondio 429.",
+        "items": []
+      },
+      {
+        "source": "OpenLibrary",
+        "status": "ok",
+        "items": [
+          {
+            "source": "OpenLibrary",
+            "titulo": "Clean Code",
+            "autor": "Robert C. Martin",
+            "editorial": "Pearson Education, Limited",
+            "fechaPublicacion": "2008",
+            "categorias": [
+              "Agile software development",
+              "Reliability",
+              "Computer software",
+              "Computer software, development",
+              "Coding theory"
+            ],
+            "paginas": 444,
+            "idioma": "fre",
+            "isbn": "9639637696",
+            "portadaUrl": "https://covers.openlibrary.org/b/id/8065615-M.jpg",
+            "externalUrl": "https://openlibrary.org/works/OL17618370W"
+          },
+          {
+            "source": "OpenLibrary",
+            "titulo": "Robert C. Martin Clean Code Collection (Collection)",
+            "autor": "Robert C. Martin",
+            "editorial": "Pearson Education, Limited",
+            "idioma": "eng",
+            "isbn": "9780132911221",
+            "externalUrl": "https://openlibrary.org/works/OL26344821W"
+          }
+        ]
+      },
+      {
+        "source": "Crossref",
+        "status": "ok",
+        "items": [
+          {
+            "source": "Crossref",
+            "titulo": "The clean coder by Robert C. Martin",
+            "autor": "William Del Ra",
+            "editorial": "Association for Computing Machinery (ACM)",
+            "fechaPublicacion": "2011-8-4",
+            "doi": "10.1145/1988997.1989004",
+            "tipo": "journal-article",
+            "externalUrl": "https://doi.org/10.1145/1988997.1989004"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "The Qualities of Clean Code",
+            "autor": "Carleton DiLeo",
+            "editorial": "Apress",
+            "fechaPublicacion": "2019",
+            "isbn": "9781484255452",
+            "doi": "10.1007/978-1-4842-5546-9_1",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.1007/978-1-4842-5546-9_1"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Supplemental Information 1: Clean code for publication",
+            "editorial": "PeerJ",
+            "doi": "10.7717/peerj.10722/supp-1",
+            "tipo": "component",
+            "externalUrl": "https://doi.org/10.7717/peerj.10722/supp-1"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Clean Coal Diesel Demonstration Project",
+            "autor": "Robert Wilson",
+            "editorial": "Office of Scientific and Technical Information (OSTI)",
+            "fechaPublicacion": "2006-10-31",
+            "doi": "10.2172/920195",
+            "tipo": "report",
+            "externalUrl": "https://doi.org/10.2172/920195"
+          },
+          {
+            "source": "Crossref",
+            "titulo": "Clean Clothes Campaign: Model Code",
+            "autor": "Deborah Leipziger",
+            "editorial": "Routledge",
+            "fechaPublicacion": "2017-9-29",
+            "isbn": "9781351281041",
+            "doi": "10.4324/9781351281041-17",
+            "tipo": "book-chapter",
+            "externalUrl": "https://doi.org/10.4324/9781351281041-17"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      {
+        "source": "OpenLibrary",
+        "titulo": "Clean Code",
+        "autor": "Robert C. Martin",
+        "editorial": "Pearson Education, Limited",
+        "fechaPublicacion": "2008",
+        "categorias": [
+          "Agile software development",
+          "Reliability",
+          "Computer software",
+          "Computer software, development",
+          "Coding theory"
+        ],
+        "paginas": 444,
+        "idioma": "fre",
+        "isbn": "9639637696",
+        "portadaUrl": "https://covers.openlibrary.org/b/id/8065615-M.jpg",
+        "externalUrl": "https://openlibrary.org/works/OL17618370W"
+      },
+      {
+        "source": "OpenLibrary",
+        "titulo": "Robert C. Martin Clean Code Collection (Collection)",
+        "autor": "Robert C. Martin",
+        "editorial": "Pearson Education, Limited",
+        "idioma": "eng",
+        "isbn": "9780132911221",
+        "externalUrl": "https://openlibrary.org/works/OL26344821W"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "The clean coder by Robert C. Martin",
+        "autor": "William Del Ra",
+        "editorial": "Association for Computing Machinery (ACM)",
+        "fechaPublicacion": "2011-8-4",
+        "doi": "10.1145/1988997.1989004",
+        "tipo": "journal-article",
+        "externalUrl": "https://doi.org/10.1145/1988997.1989004"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "The Qualities of Clean Code",
+        "autor": "Carleton DiLeo",
+        "editorial": "Apress",
+        "fechaPublicacion": "2019",
+        "isbn": "9781484255452",
+        "doi": "10.1007/978-1-4842-5546-9_1",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.1007/978-1-4842-5546-9_1"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Supplemental Information 1: Clean code for publication",
+        "editorial": "PeerJ",
+        "doi": "10.7717/peerj.10722/supp-1",
+        "tipo": "component",
+        "externalUrl": "https://doi.org/10.7717/peerj.10722/supp-1"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Clean Coal Diesel Demonstration Project",
+        "autor": "Robert Wilson",
+        "editorial": "Office of Scientific and Technical Information (OSTI)",
+        "fechaPublicacion": "2006-10-31",
+        "doi": "10.2172/920195",
+        "tipo": "report",
+        "externalUrl": "https://doi.org/10.2172/920195"
+      },
+      {
+        "source": "Crossref",
+        "titulo": "Clean Clothes Campaign: Model Code",
+        "autor": "Deborah Leipziger",
+        "editorial": "Routledge",
+        "fechaPublicacion": "2017-9-29",
+        "isbn": "9781351281041",
+        "doi": "10.4324/9781351281041-17",
+        "tipo": "book-chapter",
+        "externalUrl": "https://doi.org/10.4324/9781351281041-17"
+      }
+    ]
+  }
+]

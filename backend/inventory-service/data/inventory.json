@@ -1,0 +1,38 @@
+[
+  {
+    "id": "inv-001",
+    "titulo": "Clean Code",
+    "autor": "R. Martin",
+    "sku": "BOOK-CLEANCODE-001",
+    "disponible": 1,
+    "minimo": 2,
+    "ubicacion": "Estante T-01"
+  },
+  {
+    "id": "inv-002",
+    "titulo": "El psicoanalista",
+    "autor": "J. Katzenbach",
+    "sku": "BOOK-PSICO-002",
+    "disponible": 0,
+    "minimo": 2,
+    "ubicacion": "Estante L-03"
+  },
+  {
+    "id": "inv-003",
+    "titulo": "Sapiens",
+    "autor": "Y. N. Harari",
+    "sku": "BOOK-SAPIENS-003",
+    "disponible": 7,
+    "minimo": 3,
+    "ubicacion": "Estante H-02"
+  },
+  {
+    "id": "inv-004",
+    "titulo": "Don Quijote",
+    "autor": "Miguel de Cervantes",
+    "sku": "BOOK-QUIJOTE-004",
+    "disponible": 2,
+    "minimo": 2,
+    "ubicacion": "Estante C-01"
+  }
+]

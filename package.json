@@ -4,7 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1",
+    "dev:node": "node scripts/dev.mjs",
+    "dev:front": "vite",
+    "dev:inventory": "node backend/inventory-service/server.mjs",
+    "dev:enrichment": "node backend/enrichment-service/server.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

@@ -1,0 +1,4 @@
+titulo,autor,sku,disponible,minimo,ubicacion
+Libro sin autor,,BOOK-INVALID-020,3,1,Estante Z-01
+Stock negativo,Autor Demo,BOOK-INVALID-021,-2,1,Estante Z-02
+SKU duplicado,Autor Demo,BOOK-CLEANCODE-001,5,2,Estante Z-03
