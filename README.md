@@ -8,13 +8,15 @@ Front administrativo (rol: administrador) para una libreria, con un modulo de ap
 npm run dev
 ```
 
-Este comando levanta el front Vite y el microservicio local de inventario.
+Este comando levanta el front Vite y los microservicios locales.
 
 - Front: `http://localhost:5173`
 - Inventory API: `http://localhost:4001`
 - AI Enrichment API: `http://localhost:4002`
+- External API Integration: `http://localhost:4003`
 - Health check: `http://localhost:4001/health`
 - Enrichment health check: `http://localhost:4002/health`
+- External API health check: `http://localhost:4003/health`
 
 Si necesitas cambiar el puerto del microservicio:
 
@@ -84,6 +86,28 @@ Ejemplo:
 
 Los resultados consultados se guardan como cache/historial en
 `backend/enrichment-service/data/enrichment.json`.
+
+## Integracion con APIs externas (Sprint 2 Dev8)
+
+El entregable Dev8 queda centralizado en un modulo robusto y desacoplado:
+
+- Cliente resiliente: `backend/shared/externalApiClient.mjs`
+- Adaptadores bibliograficos/pricing: `backend/shared/bookExternalAdapters.mjs`
+- Servicio demostrable: `backend/external-api-service/server.mjs`
+- Guia tecnica: `docs/external-api-integration.md`
+
+Endpoints disponibles:
+
+- `GET /health`
+- `GET /api/external/books?title=Clean%20Code&author=Robert%20C.%20Martin`
+- `POST /api/external/books`
+- `GET /api/external/pricing?title=Clean%20Code`
+- `POST /api/external/pricing`
+
+El servicio usa timeouts, reintentos controlados y degradacion por fuente: si
+Google Books, OpenLibrary, Crossref o eBay Browse fallan, la respuesta marca la
+fuente con `error` o `skipped` sin tumbar el sistema completo. eBay Browse es
+opcional y se activa con `EBAY_BROWSE_TOKEN`.
 
 ## Optimizacion y persistencia
 

@@ -7,6 +7,7 @@ const viteBin = join('node_modules', 'vite', 'bin', 'vite.js')
 const processes = [
   startProcess('inventory', ['backend/inventory-service/server.mjs']),
   startProcess('enrichment', ['backend/enrichment-service/server.mjs']),
+  startProcess('external-api', ['backend/external-api-service/server.mjs']),
   startProcess('front', [viteBin]),
 ]
 

@@ -1,6 +1,11 @@
 import { createServer } from 'node:http'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  fetchExternalEnrichmentSources,
+  mergeSuggestions,
+  normalizeBookQuery,
+} from '../shared/bookExternalAdapters.mjs'
 import { readJsonArray, writeJsonArrayAtomic } from '../shared/jsonStore.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -51,7 +56,7 @@ const server = createServer(async (req, res) => {
         return
       }
 
-      const sources = await fetchEnrichmentSources(normalizedInput)
+      const sources = await fetchExternalEnrichmentSources(normalizedInput)
       const suggestions = mergeSuggestions(sources)
       const response = {
         id: createId(),
@@ -87,166 +92,12 @@ function readQueryInput(url) {
 }
 
 function normalizeInput(input) {
-  const title = readOptionalText(input.title)
-  const author = readOptionalText(input.author)
-  const isbn = readOptionalText(input.isbn).replace(/[-\s]/g, '')
-
-  if (!title && !author && !isbn) {
-    throwValidationError('Debes enviar titulo, autor o ISBN para consultar referencias.')
-  }
-
-  return { title, author, isbn }
-}
-
-async function fetchEnrichmentSources(input) {
-  const results = await Promise.allSettled([
-    fetchGoogleBooks(input),
-    fetchOpenLibrary(input),
-    fetchCrossref(input),
-  ])
-
-  return results.map((result, index) => {
-    const source = ['Google Books', 'OpenLibrary', 'Crossref'][index]
-
-    if (result.status === 'fulfilled') {
-      return { source, status: 'ok', items: result.value }
-    }
-
-    return {
-      source,
-      status: 'error',
-      error: result.reason?.message || 'No se pudo consultar la fuente externa.',
-      items: [],
-    }
-  })
-}
-
-async function fetchGoogleBooks(input) {
-  const query = input.isbn
-    ? `isbn:${input.isbn}`
-    : [input.title ? `intitle:${input.title}` : '', input.author ? `inauthor:${input.author}` : '']
-        .filter(Boolean)
-        .join(' ')
-
-  const url = new URL('https://www.googleapis.com/books/v1/volumes')
-  url.searchParams.set('q', query)
-  url.searchParams.set('maxResults', '5')
-  url.searchParams.set('printType', 'books')
-
-  const payload = await fetchJson(url)
-  return (payload.items || []).map((item) => {
-    const volume = item.volumeInfo || {}
-
-    return cleanSuggestion({
-      source: 'Google Books',
-      titulo: volume.title,
-      autor: joinList(volume.authors),
-      editorial: volume.publisher,
-      fechaPublicacion: volume.publishedDate,
-      descripcion: volume.description,
-      categorias: volume.categories || [],
-      paginas: volume.pageCount,
-      idioma: volume.language,
-      isbn: readGoogleIsbn(volume.industryIdentifiers),
-      portadaUrl: volume.imageLinks?.thumbnail,
-      externalUrl: volume.infoLink,
-    })
-  })
-}
-
-async function fetchOpenLibrary(input) {
-  const url = new URL('https://openlibrary.org/search.json')
-
-  if (input.isbn) {
-    url.searchParams.set('isbn', input.isbn)
-  } else {
-    if (input.title) url.searchParams.set('title', input.title)
-    if (input.author) url.searchParams.set('author', input.author)
-  }
-
-  url.searchParams.set('limit', '5')
-  url.searchParams.set(
-    'fields',
-    'key,title,author_name,first_publish_year,publisher,subject,language,isbn,cover_i,number_of_pages_median',
-  )
-
-  const payload = await fetchJson(url)
-  return (payload.docs || []).map((item) =>
-    cleanSuggestion({
-      source: 'OpenLibrary',
-      titulo: item.title,
-      autor: joinList(item.author_name),
-      editorial: firstValue(item.publisher),
-      fechaPublicacion: item.first_publish_year ? String(item.first_publish_year) : '',
-      categorias: (item.subject || []).slice(0, 6),
-      paginas: item.number_of_pages_median,
-      idioma: firstValue(item.language),
-      isbn: firstValue(item.isbn),
-      portadaUrl: item.cover_i ? `https://covers.openlibrary.org/b/id/${item.cover_i}-M.jpg` : '',
-      externalUrl: item.key ? `https://openlibrary.org${item.key}` : '',
-    }),
-  )
-}
-
-async function fetchCrossref(input) {
-  const url = new URL('https://api.crossref.org/works')
-  const bibliographic = [input.title, input.author, input.isbn].filter(Boolean).join(' ')
-
-  url.searchParams.set('query.bibliographic', bibliographic)
-  url.searchParams.set('rows', '5')
-  url.searchParams.set('select', 'title,author,publisher,published-print,published-online,ISBN,DOI,URL,type,subject')
-
-  const payload = await fetchJson(url)
-  const items = payload.message?.items || []
-
-  return items.map((item) =>
-    cleanSuggestion({
-      source: 'Crossref',
-      titulo: firstValue(item.title),
-      autor: joinCrossrefAuthors(item.author),
-      editorial: item.publisher,
-      fechaPublicacion: readCrossrefDate(item['published-print']) || readCrossrefDate(item['published-online']),
-      categorias: item.subject || [],
-      isbn: firstValue(item.ISBN),
-      doi: item.DOI,
-      tipo: item.type,
-      externalUrl: item.URL,
-    }),
-  )
-}
-
-async function fetchJson(url) {
-  const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), 7000)
-
   try {
-    const response = await fetch(url, {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    })
-
-    if (!response.ok) {
-      throw new Error(`La fuente externa respondio ${response.status}.`)
-    }
-
-    return response.json()
-  } finally {
-    clearTimeout(timeoutId)
+    return normalizeBookQuery(input)
+  } catch (error) {
+    error.message = error.message.replace('fuentes externas', 'referencias')
+    throw error
   }
-}
-
-function mergeSuggestions(sources) {
-  const seen = new Set()
-
-  return sources
-    .flatMap((source) => source.items || [])
-    .filter((item) => {
-      const key = `${item.isbn || ''}|${item.titulo || ''}|${item.autor || ''}`.toLowerCase()
-      if (!key.trim() || seen.has(key)) return false
-      seen.add(key)
-      return true
-    })
-    .slice(0, 8)
 }
 
 async function readEnrichmentHistory() {
@@ -289,45 +140,6 @@ async function readJsonBody(req) {
   } catch {
     throwValidationError('El cuerpo de la solicitud debe ser JSON valido.')
   }
-}
-
-function cleanSuggestion(suggestion) {
-  return Object.fromEntries(
-    Object.entries(suggestion).filter(([, value]) => {
-      if (Array.isArray(value)) return value.length > 0
-      return value !== undefined && value !== null && value !== ''
-    }),
-  )
-}
-
-function readOptionalText(value) {
-  return typeof value === 'string' ? value.trim() : ''
-}
-
-function readGoogleIsbn(identifiers = []) {
-  const isbn13 = identifiers.find((item) => item.type === 'ISBN_13')
-  const isbn10 = identifiers.find((item) => item.type === 'ISBN_10')
-  return isbn13?.identifier || isbn10?.identifier || ''
-}
-
-function joinList(value) {
-  return Array.isArray(value) ? value.filter(Boolean).join(', ') : ''
-}
-
-function firstValue(value) {
-  return Array.isArray(value) ? value[0] || '' : value || ''
-}
-
-function joinCrossrefAuthors(authors = []) {
-  return authors
-    .map((author) => [author.given, author.family].filter(Boolean).join(' '))
-    .filter(Boolean)
-    .join(', ')
-}
-
-function readCrossrefDate(value) {
-  const dateParts = value?.['date-parts']?.[0]
-  return Array.isArray(dateParts) ? dateParts.join('-') : ''
 }
 
 function normalizePathname(pathname) {

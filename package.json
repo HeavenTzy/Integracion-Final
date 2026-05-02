@@ -9,6 +9,7 @@
     "dev:front": "vite",
     "dev:inventory": "node backend/inventory-service/server.mjs",
     "dev:enrichment": "node backend/enrichment-service/server.mjs",
+    "dev:external": "node backend/external-api-service/server.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
