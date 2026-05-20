@@ -12,6 +12,23 @@ export default function Login() {
   const [remember, setRemember] = useState(true)
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  async function handleLogin() {
+    setLoading(true)
+    setError('')
+
+    try {
+      const ok = await login(email.trim(), password)
+      if (!ok) {
+        setError('Credenciales invalidas')
+        return
+      }
+      navigate('/dashboard', { replace: true })
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className="login-screen">
@@ -98,14 +115,8 @@ export default function Login() {
           {error ? <div className="login-error">{error}</div> : null}
 
           <button
-            onClick={() => {
-              const ok = login(email.trim(), password)
-              if (!ok) {
-                setError('Credenciales invalidas')
-                return
-              }
-              navigate('/dashboard', { replace: true })
-            }}
+            onClick={handleLogin}
+            disabled={loading}
             className="login-submit"
           >
             <span className="login-submit-dot">

@@ -1,6 +1,35 @@
+import { useEffect, useState } from 'react'
 import { USUARIOS_DATA } from '../data/mockData'
+import { getAuthUsers } from '../services/authApi'
 
 export default function Usuarios() {
+  const [users, setUsers] = useState([])
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+
+    async function loadUsers() {
+      setError('')
+
+      try {
+        const payload = await getAuthUsers()
+        if (!active) return
+        setUsers(payload.map(mapUser))
+      } catch (currentError) {
+        if (!active) return
+        setError(currentError.message)
+        setUsers(USUARIOS_DATA)
+      }
+    }
+
+    loadUsers()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <section>
       <h2 style={{ fontFamily: 'var(--font-serif)', color: 'var(--color-dark)', fontSize: 30, marginBottom: 8 }}>
@@ -18,8 +47,13 @@ export default function Usuarios() {
           padding: 16,
         }}
       >
+        {error ? (
+          <p style={errorStyle}>
+            {error} Se muestran datos locales de referencia.
+          </p>
+        ) : null}
         <ul style={{ listStyle: 'none', display: 'grid', gap: 10 }}>
-          {USUARIOS_DATA.map((user) => (
+          {users.map((user) => (
             <li
               key={user.correo}
               style={{
@@ -42,4 +76,21 @@ export default function Usuarios() {
       </div>
     </section>
   )
+}
+
+function mapUser(user) {
+  return {
+    nombre: user.email?.split('@')[0] || user.nombre || 'Usuario',
+    correo: user.email || user.correo,
+    estado: user.is_verified || user.estado === 'Activo' ? 'Activo' : 'Pendiente',
+  }
+}
+
+const errorStyle = {
+  color: 'var(--color-danger)',
+  background: '#F4DDD4',
+  border: '1px solid #D6A08F',
+  borderRadius: 8,
+  padding: '10px 12px',
+  marginBottom: 12,
 }

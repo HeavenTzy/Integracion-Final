@@ -4,7 +4,7 @@ import {
   createInventoryItem,
   deleteInventoryItem,
   getInventoryItems,
-  importInventoryCsv,
+  importInventoryFile,
   updateInventoryItem,
 } from '../services/inventoryApi'
 
@@ -169,10 +169,10 @@ export default function Inventario() {
     setMessage('')
 
     try {
-      const csvText = await file.text()
-      const payload = await importInventoryCsv(csvText)
+      const payload = await importInventoryFile(file)
       const inserted = payload.meta?.inserted || payload.data?.length || 0
-      setMessage(`CSV importado correctamente. Filas insertadas: ${inserted}.`)
+      const invalid = payload.meta?.invalid || 0
+      setMessage(`Archivo importado correctamente. Filas insertadas: ${inserted}. Invalidas: ${invalid}.`)
       await loadInventory(search)
     } catch (currentError) {
       setError(currentError.message)
@@ -195,10 +195,10 @@ export default function Inventario() {
         <div style={headerActionsStyle}>
           <label style={importing || saving ? disabledGhostButtonStyle : ghostButtonStyle}>
             <Upload size={16} />
-            {importing ? 'Importando...' : 'Importar CSV'}
+            {importing ? 'Importando...' : 'Importar CSV/XLSX'}
             <input
               type="file"
-              accept=".csv,text/csv"
+              accept=".csv,.txt,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
               disabled={importing || saving}
               onChange={handleCsvImport}
               style={{ display: 'none' }}
@@ -223,7 +223,7 @@ export default function Inventario() {
           <div>
             <h3 style={sectionTitleStyle}>{isEditing ? 'Editar item' : 'Registrar item'}</h3>
             <p style={{ color: 'var(--color-muted)', fontSize: 14 }}>
-              Los cambios se guardan en el backend local.
+              Los cambios se guardan en smartcommerce-microservices.
             </p>
           </div>
           {isEditing ? (

@@ -1,38 +1,52 @@
-const ENRICHMENT_API_URL = normalizeApiUrl(
-  import.meta.env.VITE_ENRICHMENT_API_URL || 'http://localhost:4002/api/enrichment',
-)
+import { API_URLS, requestJson } from './smartcommerceApi'
 
 export async function enrichBook(input) {
-  return request(ENRICHMENT_API_URL, {
+  const payload = await requestJson(API_URLS.enrichment, {
     method: 'POST',
-    body: JSON.stringify(input),
+    body: JSON.stringify({
+      book_reference: input.isbn?.trim() || `${input.title || ''} ${input.author || ''}`.trim(),
+    }),
   })
+
+  if (Array.isArray(payload?.suggestions) && Array.isArray(payload?.sources)) {
+    return payload
+  }
+
+  return mapSmartcommerceEnrichment(payload, input)
 }
 
-function normalizeApiUrl(url) {
-  return url.replace(/\/+$/, '')
-}
+function mapSmartcommerceEnrichment(payload, input) {
+  const source = payload?.metadata_json?.source || 'SmartCommerce Enrichment'
+  const isFallback = source === 'FALLBACK'
+  const suggestion = {
+    source,
+    titulo: payload?.normalized_title || input.title,
+    autor: payload?.normalized_author || input.author,
+    editorial: payload?.normalized_publisher || '',
+    fechaPublicacion: '',
+    isbn: input.isbn || '',
+    paginas: '',
+    categorias: [],
+    descripcion: payload?.normalized_description || '',
+    portadaUrl: payload?.cover_url || '',
+    externalUrl: '',
+  }
 
-async function request(input, options = {}) {
-  let response
-
-  try {
-    response = await fetch(input, {
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
+  return {
+    suggestions: suggestion.titulo ? [suggestion] : [],
+    sources: [
+      {
+        source,
+        status: suggestion.titulo && !isFallback ? 'ok' : 'error',
+        items: suggestion.titulo ? [suggestion] : [],
+        error: isFallback
+          ? 'No se encontraron referencias externas; se genero una ficha base.'
+          : suggestion.titulo
+            ? ''
+            : 'No se encontraron referencias.',
       },
-      ...options,
-    })
-  } catch {
-    throw new Error('No se pudo conectar con el microservicio de enriquecimiento.')
+    ],
+    cacheHit: false,
+    raw: payload,
   }
-
-  const payload = await response.json().catch(() => ({}))
-
-  if (!response.ok) {
-    throw new Error(payload.error || 'Error inesperado del microservicio de enriquecimiento.')
-  }
-
-  return payload
 }

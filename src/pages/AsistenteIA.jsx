@@ -1,18 +1,15 @@
 import { useState } from 'react'
-import { Bot, ExternalLink, Search, Sparkles } from 'lucide-react'
+import { ExternalLink, Search, Sparkles } from 'lucide-react'
 import { enrichBook } from '../services/enrichmentApi'
+import ChatAssistant from '../components/system/ChatAssistant'
 
 const EMPTY_FORM = {
-  title: 'Clean Code',
-  author: 'Robert C. Martin',
-  isbn: '',
+  title: 'Radiacion Solar y dispositivos fotovoltaicos Volumne II',
+  author: 'Autor no registrado',
+  isbn: '9788495693310',
 }
 
 export default function AsistenteIA() {
-  const [prompt, setPrompt] = useState('Como reduzco prestamos vencidos?')
-  const [answer, setAnswer] = useState(
-    'Puedes activar recordatorios 48h antes del vencimiento y ofrecer renovacion automatica para usuarios sin sanciones.',
-  )
   const [form, setForm] = useState(EMPTY_FORM)
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -48,44 +45,8 @@ export default function AsistenteIA() {
       </p>
 
       <div style={gridStyle}>
-        <article style={panelStyle}>
-          <div style={panelHeaderStyle}>
-            <Bot size={20} />
-            <div>
-              <h3 style={titleStyle}>Consulta operativa</h3>
-              <p style={mutedStyle}>Recomendaciones administrativas simuladas.</p>
-            </div>
-          </div>
-
-          <label>
-            <span style={labelStyle}>Pregunta</span>
-            <textarea
-              value={prompt}
-              onChange={(event) => setPrompt(event.target.value)}
-              rows={5}
-              style={textareaStyle}
-            />
-          </label>
-
-          <div style={answerStyle}>
-            <p style={{ color: 'var(--color-dark)', marginBottom: 5, fontFamily: 'var(--font-serif)' }}>
-              Respuesta sugerida
-            </p>
-            <p style={{ color: 'var(--color-mid)' }}>{answer}</p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              setAnswer(
-                'Sugerencia: define politicas por nivel de riesgo, segmenta usuarios y automatiza alertas semanales de inventario y vencimientos.',
-              )
-            }
-            style={primaryButtonStyle}
-          >
-            <Sparkles size={16} />
-            Consultar IA
-          </button>
+        <article style={{ ...panelStyle, padding: 0, overflow: 'hidden' }}>
+          <ChatAssistant />
         </article>
 
         <article style={panelStyle}>
@@ -140,25 +101,25 @@ export default function AsistenteIA() {
             <div>
               <h3 style={titleStyle}>Sugerencias encontradas</h3>
               <p style={mutedStyle}>
-                {result.suggestions.length} resultados normalizados desde {countHealthySources(result.sources)} fuentes
+                {safeList(result.suggestions).length} resultados normalizados desde {countHealthySources(result.sources)} fuentes
                 {result.cacheHit ? ' usando cache local.' : '.'}
               </p>
             </div>
           </div>
 
           <div style={sourceGridStyle}>
-            {result.sources.map((source) => (
+            {safeList(result.sources).map((source) => (
               <article key={source.source} style={sourceStyle}>
                 <strong style={{ color: 'var(--color-dark)' }}>{source.source}</strong>
                 <span style={source.status === 'ok' ? okTextStyle : dangerTextStyle}>
-                  {source.status === 'ok' ? `${source.items.length} resultados` : source.error}
+                  {source.status === 'ok' ? `${safeList(source.items).length} resultados` : source.error}
                 </span>
               </article>
             ))}
           </div>
 
           <div style={cardsGridStyle}>
-            {result.suggestions.map((item, index) => (
+            {safeList(result.suggestions).map((item, index) => (
               <article key={`${item.source}-${item.isbn || item.titulo}-${index}`} style={bookCardStyle}>
                 {item.portadaUrl ? <img src={item.portadaUrl} alt="" style={coverStyle} /> : null}
                 <div>
@@ -183,7 +144,7 @@ export default function AsistenteIA() {
             ))}
           </div>
 
-          {result.suggestions.length === 0 ? (
+          {safeList(result.suggestions).length === 0 ? (
             <p style={{ color: 'var(--color-muted)' }}>No se encontraron referencias para esos criterios.</p>
           ) : null}
         </section>
@@ -202,7 +163,11 @@ function Field({ label, children }) {
 }
 
 function countHealthySources(sources) {
-  return sources.filter((source) => source.status === 'ok').length
+  return safeList(sources).filter((source) => source.status === 'ok').length
+}
+
+function safeList(value) {
+  return Array.isArray(value) ? value : []
 }
 
 const gridStyle = {
@@ -237,12 +202,6 @@ const mutedStyle = {
   fontSize: 14,
 }
 
-const labelStyle = {
-  display: 'block',
-  marginBottom: 6,
-  color: 'var(--color-mid)',
-}
-
 const inputStyle = {
   width: '100%',
   height: 40,
@@ -251,23 +210,6 @@ const inputStyle = {
   padding: '0 10px',
   background: '#FAF7F2',
   color: 'var(--color-dark)',
-}
-
-const textareaStyle = {
-  width: '100%',
-  border: '1px solid var(--color-border)',
-  borderRadius: 8,
-  padding: 10,
-  resize: 'vertical',
-  background: '#FAF7F2',
-  color: 'var(--color-dark)',
-}
-
-const answerStyle = {
-  background: '#FAF7F2',
-  border: '1px solid var(--color-border)',
-  borderRadius: 8,
-  padding: 12,
 }
 
 const primaryButtonStyle = {

@@ -1,8 +1,12 @@
+import { useEffect, useState } from 'react'
 import {
   DASHBOARD_ALERTS,
   DASHBOARD_ACTIVITY,
   DASHBOARD_METRICS,
 } from '../data/mockData'
+import { getCatalogSummary } from '../services/catalogApi'
+import { getInventoryItems } from '../services/inventoryApi'
+import { getOrders } from '../services/ordersApi'
 
 const cardStyle = {
   background: '#F0EBE0',
@@ -17,6 +21,75 @@ const kpiStyle = {
 }
 
 export default function Dashboard() {
+  const [metrics, setMetrics] = useState(DASHBOARD_METRICS)
+  const [activity, setActivity] = useState(DASHBOARD_ACTIVITY)
+  const [alerts, setAlerts] = useState(DASHBOARD_ALERTS)
+
+  useEffect(() => {
+    let active = true
+
+    async function loadDashboard() {
+      try {
+        const [catalogSummary, inventoryPayload, orders] = await Promise.all([
+          getCatalogSummary(),
+          getInventoryItems(),
+          getOrders().catch(() => []),
+        ])
+
+        if (!active) return
+
+        setMetrics([
+          {
+            id: 'books',
+            label: 'Libros activos',
+            value: formatNumber(catalogSummary.total_books || 0),
+            tone: 'normal',
+          },
+          {
+            id: 'catalog',
+            label: 'Categorias',
+            value: formatNumber(catalogSummary.total_categories || 0),
+            tone: 'normal',
+          },
+          {
+            id: 'stock',
+            label: 'Unidades disponibles',
+            value: formatNumber(inventoryPayload.meta?.stockTotal || 0),
+            tone: 'normal',
+          },
+          {
+            id: 'low-stock',
+            label: 'Stock critico',
+            value: formatNumber(inventoryPayload.meta?.bajoStock || 0),
+            tone: inventoryPayload.meta?.bajoStock ? 'danger' : 'normal',
+          },
+        ])
+        setActivity([
+          `${catalogSummary.total_books || 0} libros sincronizados desde Catalog Service.`,
+          `${inventoryPayload.meta?.total || 0} items cargados desde Inventory Service.`,
+          `${orders.length} pedidos reportados por Orders Service.`,
+          'Asistente IA conectado al gateway de SmartCommerce.',
+        ])
+        setAlerts(
+          inventoryPayload.meta?.bajoStock
+            ? [`${inventoryPayload.meta.bajoStock} libros con stock critico.`]
+            : ['Sin alertas criticas de inventario.'],
+        )
+      } catch {
+        if (!active) return
+        setMetrics(DASHBOARD_METRICS)
+        setActivity(DASHBOARD_ACTIVITY)
+        setAlerts(DASHBOARD_ALERTS)
+      }
+    }
+
+    loadDashboard()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <section>
       <h2
@@ -41,7 +114,7 @@ export default function Dashboard() {
           marginBottom: 16,
         }}
       >
-        {DASHBOARD_METRICS.map((metric) => (
+        {metrics.map((metric) => (
           <article key={metric.id} style={kpiStyle}>
             <p style={{ color: 'var(--color-muted)', marginBottom: 8 }}>{metric.label}</p>
             <p
@@ -69,7 +142,7 @@ export default function Dashboard() {
             Actividad reciente
           </h3>
           <ul style={{ listStyle: 'none', display: 'grid', gap: 10 }}>
-            {DASHBOARD_ACTIVITY.map((item) => (
+            {activity.map((item) => (
               <li key={item} style={{ color: 'var(--color-mid)' }}>
                 {item}
               </li>
@@ -82,7 +155,7 @@ export default function Dashboard() {
             Alertas
           </h3>
           <div style={{ display: 'grid', gap: 8 }}>
-            {DASHBOARD_ALERTS.map((item) => (
+            {alerts.map((item) => (
               <p key={item} style={{ color: 'var(--color-mid)' }}>
                 {item}
               </p>
@@ -92,4 +165,8 @@ export default function Dashboard() {
       </div>
     </section>
   )
+}
+
+function formatNumber(value) {
+  return new Intl.NumberFormat('es-CO').format(value)
 }

@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1",
-    "dev:node": "node scripts/dev.mjs",
+    "dev": "vite",
+    "dev:legacy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1",
+    "dev:legacy:node": "node scripts/dev.mjs",
     "dev:front": "vite",
     "dev:inventory": "node backend/inventory-service/server.mjs",
     "dev:enrichment": "node backend/enrichment-service/server.mjs",
