@@ -8,6 +8,15 @@ const WELCOME_MESSAGE = {
     'Hola. Soy el asistente administrativo de BookFlow. Puedo ayudarte con inventario, catalogo, pedidos y estado general del backend.',
 }
 
+const MAX_MESSAGE_LENGTH = 520
+
+const QUICK_PROMPTS = [
+  'Dame un resumen operativo',
+  'Que pedidos estan pendientes?',
+  'Como esta el inventario?',
+  'Revisa el catalogo publicado',
+]
+
 export default function ChatAssistant() {
   const [messages, setMessages] = useState([WELCOME_MESSAGE])
   const [input, setInput] = useState('')
@@ -19,9 +28,13 @@ export default function ChatAssistant() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, loading])
 
-  async function handleSend() {
-    const text = input.trim()
+  async function handleSend(value = input) {
+    const text = value.trim()
     if (!text || loading) return
+    if (text.length > MAX_MESSAGE_LENGTH) {
+      setError(`Tu consulta supera ${MAX_MESSAGE_LENGTH} caracteres. Hazla un poco mas concreta.`)
+      return
+    }
 
     const userMessage = { role: 'user', content: text }
     const nextMessages = [...messages, userMessage]
@@ -34,6 +47,7 @@ export default function ChatAssistant() {
     try {
       const history = nextMessages
         .slice(1, -1)
+        .slice(-8)
         .map(({ role, content }) => ({ role, content }))
       const reply = await sendChatMessage(text, history)
       setMessages((current) => [...current, { role: 'assistant', content: reply }])
@@ -108,16 +122,36 @@ export default function ChatAssistant() {
         <div ref={bottomRef} />
       </div>
 
+      <div className="chat-quick-actions" aria-label="Consultas rapidas">
+        {QUICK_PROMPTS.map((prompt) => (
+          <button
+            key={prompt}
+            type="button"
+            className="chat-chip"
+            onClick={() => handleSend(prompt)}
+            disabled={loading}
+          >
+            {prompt}
+          </button>
+        ))}
+      </div>
+
       <div className="chat-input-bar">
-        <textarea
-          className="chat-input"
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Pregunta por stock, catalogo o pedidos..."
-          rows={2}
-          disabled={loading}
-        />
+        <div className="chat-input-wrap">
+          <textarea
+            className="chat-input"
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Pregunta por stock, catalogo o pedidos..."
+            rows={2}
+            maxLength={MAX_MESSAGE_LENGTH}
+            disabled={loading}
+          />
+          <span className="chat-input-meta">
+            {input.length}/{MAX_MESSAGE_LENGTH}
+          </span>
+        </div>
         <button
           className="chat-send-btn"
           type="button"

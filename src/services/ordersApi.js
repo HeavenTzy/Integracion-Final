@@ -8,3 +8,14 @@ export async function getOrders() {
 
   return []
 }
+
+export async function updateOrderStatus(orderId, status) {
+  return requestJson(`${API_URLS.orders}/${encodeURIComponent(orderId)}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      status,
+      changed_by: 'admin',
+      reason: `Cambio manual a ${status}`,
+    }),
+  })
+}
